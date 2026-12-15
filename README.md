@@ -1,29 +1,38 @@
 # Isıl Deney Simülasyonu
 
-Bu proje, Algoritmalar ve Programlama dersi için C diliyle hazırlanmıştır.
+## Öğrenci Bilgileri
 
-## Programın amacı
-Program, sekiz farklı malzeme için dokuz ısıl deneyin sonuçlarını hesaplar.
+- **Ad Soyad:** Ersin Polat
+- **Öğrenci No:** 23360859701
+- **Şube:** 1. Grup
+- **Laboratuvar Sicil No:** 23360859701
+- **Üniversite:** Bursa Teknik Üniversitesi
+- **Bölüm:** Bilgisayar Mühendisliği
+- **Ders:** Algoritmalar ve Programlama
+
+## Proje Hakkında
+
+Bu proje, C programlama dili kullanılarak hazırlanan Isıl Deney Simülasyonu uygulamasıdır. Program, sekiz farklı malzeme için dokuz ısıl deneyin sonuçlarını hesaplar.
 
 ## Derleme
+
 ```bash
-gcc -std=c99 -Wall -Wextra -o isil_deney isil_deney.c -lm
+gcc -std=c99 -Wall -Wextra -Wpedantic -o isil_deney isil_deney.c -lm
 ```
 
 ## Çalıştırma
+
 ```bash
 ./isil_deney
 ```
 
-## İçerik
-- `isil_deney.c`: Programın kaynak kodu
-- `Proje_Raporu.pdf`: Proje raporu
-- `sekil_*.png`: Programın test çalıştırmasından alınan konsol çıktıları
+## Proje Dosyaları
 
-## Öğrenci bilgileri
-- Ad Soyad: ____________________
-- Öğrenci No: __________________
-- Şube: ________________________
+- `isil_deney.c` — C kaynak kodu
+- `README.md` — Proje açıklaması
+- `Proje_Raporu.pdf` — Proje raporu
+- `sekil_1.png` – `sekil_9.png` — Deney ekran görüntüleri
 
 ## GitHub
-Depoyu oluşturduktan sonra bağlantıyı proje raporundaki ilgili alana ekleyin.
+
+https://github.com/polatersin1405/Proje_Odevi
