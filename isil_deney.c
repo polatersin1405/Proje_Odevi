@@ -1,17 +1,6 @@
 /*
- * Algoritmalar ve Programlama - Proje Ödevi (2026-2027 Güz)
- * Isıl Deney Simülasyonu - konsol tabanlı, yalnızca standart C
- *
- * Tasarım notları:
- *  - struct yok: malzeme verileri aynı indisli paralel dizilerde (0 = Alüminyum ... 7 = Cam).
- *  - Dizi elemanlarına erişim yalnızca pointer aritmetiği ile: *(dizi + i).
- *  - Her deneyin iki fonksiyonu var: girdiN() (okuma + doğrulama) ve deneyN() (hesap).
- *    Hangisinin çağrılacağı fonksiyon-işaretçisi tablolarıyla seçilir (menüde switch yok).
- *  - Negatif olamayan girdiler üçlü operatörle (?:) mutlak değere çevrilir; if/abs/fabs yok.
- *  - Sonuç dizisi her deneyde calloc ile ayrılır, yazdırıldıktan sonra free edilir.
- *
- * Derleme : gcc -std=c99 -Wall -Wextra -o isil_deney isil_deney.c -lm
- * Kaynak dosya UTF-8 kaydedilmelidir.
+ * Algoritmalar ve Programlama  projjee Ödevi 2026-2027 Güz
+ * Isıl Deney Simülasyonu - konsol tabanlı, dili C
  */
 
 #include <stdio.h>
@@ -29,9 +18,9 @@
 #define DENEY_SAYISI   9
 #define C_SU           4186.0   /* suyun özgül ısısı, J/(kg·K) */
 
-/* ------------------------------------------------------------------ */
+
 /*  Deney meta verisi (paralel diziler, indis 0..8 = deney 1..9)       */
-/* ------------------------------------------------------------------ */
+
 static const char *deneyAdlari[DENEY_SAYISI] = {
     "Isı Miktarı", "Sıcaklık Değişimi", "Kütle Ölçüm", "Isı Sığası",
     "Boyca Uzama", "Hacimce Genleşme", "Isı İletimi", "Isıtıcı Süresi",
@@ -53,9 +42,9 @@ typedef void (*GirdiFn)(double *g);
 typedef void (*HesapFn)(const double *g, const double *c, const double *rho,
                         const double *alfa, const double *k, double *sonuc);
 
-/* ------------------------------------------------------------------ */
+
 /*  Oturum özeti ve güvenli çıkış                                      */
-/* ------------------------------------------------------------------ */
+
 static void oturumuBitir(void)
 {
     puts("\n========== OTURUM ÖZETİ ==========");
@@ -75,9 +64,9 @@ static void girisBitti(void)
     exit(EXIT_SUCCESS);
 }
 
-/* ------------------------------------------------------------------ */
+
 /*  Düşük seviyeli girdi yardımcıları                                  */
-/* ------------------------------------------------------------------ */
+
 static void kirp(char *s)
 {
     char *bas = s;
@@ -145,9 +134,9 @@ static void okuPozitif(const char *soru, double *d, const char *uyari)
     }
 }
 
-/* ------------------------------------------------------------------ */
+
 /*  Girdi fonksiyonları: g dizisine değerleri pointer ile yazar        */
-/* ------------------------------------------------------------------ */
+
 static void girdi1(double *g)   /* m, ΔT */
 {
     okuNegatifsiz("Cismin kütlesi m (kg)             : ", g + 0);
@@ -217,9 +206,9 @@ static void girdi9(double *g)   /* m1, T1, m2, T2 */
     }
 }
 
-/* ------------------------------------------------------------------ */
+
 /*  Hesap fonksiyonları: 8 malzeme için sonuc dizisini doldurur        */
-/* ------------------------------------------------------------------ */
+
 static void deney1(const double *g, const double *c, const double *rho,
                    const double *alfa, const double *k, double *sonuc)
 {
@@ -305,9 +294,9 @@ static void deney9(const double *g, const double *c, const double *rho,
     }
 }
 
-/* ------------------------------------------------------------------ */
+
 /*  En yüksek / en düşük (işaretli karşılaştırma, eşitlikte küçük indis) */
-/* ------------------------------------------------------------------ */
+
 void enBuyukEnKucuk(const double *sonuclar, int n, int *maxIndis, int *minIndis)
 {
     *maxIndis = 0;
@@ -318,9 +307,9 @@ void enBuyukEnKucuk(const double *sonuclar, int n, int *maxIndis, int *minIndis)
     }
 }
 
-/* ------------------------------------------------------------------ */
+
 /*  Çıktı yardımcıları                                                 */
-/* ------------------------------------------------------------------ */
+
 
 /* UTF-8 farkında hizalama: printf("%-10s") bayt sayar, Türkçe harfler kaydırır. */
 static void adYaz(const char *ad, int genislik)
@@ -393,9 +382,9 @@ static void dengeYorumu(const double *g)
     else              puts("Yorum    : ısı alışverişi olmadı.");
 }
 
-/* ------------------------------------------------------------------ */
+
 /*  Bir deneyin tüm akışı: girdi -> calloc -> hesap -> yazdır -> free  */
-/* ------------------------------------------------------------------ */
+
 static void deneyCalistir(int d, const char *muhendis, const char *sicil,
                           const char *const *malzemeler, const double *c, const double *rho,
                           const double *alfa, const double *k)
@@ -473,9 +462,9 @@ static int menuSecimi(void)
     }
 }
 
-/* ------------------------------------------------------------------ */
+
 /*  Mühendis bilgisi                                                   */
-/* ------------------------------------------------------------------ */
+
 static void muhendisBilgisiAl(char *ad, int adBoyu, char *sicil, int sicilBoyu)
 {
     for (;;) {
